@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="随机播放短视频，下一段，总有新鲜感。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M6 16a10 10 0 0 1 20 0 10 10 0 0 1-20 0Zm10-5a5 5 0 0 0 0 10 5 5 0 0 0 0-10Z' fill='%23ff655c'/%3E%3C/svg%3E">
+  <title>随舞 · 随机短视频</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="./" aria-label="随舞首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16c0-7 4-11 11-11v6c-3 0-5 2-5 5s2 5 5 5v6c-7 0-11-4-11-11Z"/><path d="M27 16c0 7-4 11-11 11v-6c3 0 5-2 5-5s-2-5-5-5V5c7 0 11 4 11 11Z"/></svg>
+        <span>随舞</span>
+      </a>
+      <span class="header-note">随机一刻，开心一下</span>
+      <a class="ad-button" href="https://x.com/chenpuqi1" target="_blank" rel="noopener noreferrer" aria-label="X关注chenpuqi1吧，在新标签页打开">
+        <span>X关注chenpuqi1吧</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+      <button class="text-button" id="aboutButton" type="button">关于</button>
+    </header>
+
+    <section class="player-section" aria-label="随机视频播放器">
+      <div class="ambient" id="ambient" aria-hidden="true"></div>
+      <div class="player" id="player">
+        <video id="video" playsinline webkit-playsinline preload="auto" aria-label="随机短视频"></video>
+        <div class="video-shade" aria-hidden="true"></div>
+        <div class="loading" id="loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>正在发现精彩视频</span>
+        </div>
+        <div class="error-state" id="errorState" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 4h.01M10.3 3.7 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/></svg>
+          <strong>视频暂时没能加载</strong>
+          <span>网络开了个小差，再试一次吧</span>
+          <button id="retryButton" type="button">重新加载</button>
+        </div>
+        <button class="center-play" id="centerPlay" type="button" aria-label="播放视频" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"/></svg>
+        </button>
+        <div class="video-top">
+          <span class="random-label"><span class="status-dot"></span>随机播放</span>
+          <button class="icon-button" id="topMuteButton" type="button" aria-label="开启声音" title="开启声音">
+            <svg class="volume-off" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4V5Zm6 4 5 6m0-6-5 6"/></svg>
+            <svg class="volume-on" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m11 5-6 4H2v6h3l6 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+        <div class="video-bottom">
+          <span class="video-caption">不定义内容，只遇见惊喜。</span>
+          <div class="progress-track"><div id="progress" class="progress"></div></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="control-button" id="playButton" type="button">
+          <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"/></svg>
+          <span id="playText">播放</span>
+        </button>
+        <button class="next-button" id="nextButton" type="button">
+          <span>下一个</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button class="control-button" id="autoButton" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>
+          <span>连播已开</span>
+        </button>
+        <button class="control-button fullscreen-button" id="fullscreenButton" type="button" aria-label="全屏播放" title="全屏播放">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+          <span>全屏</span>
+        </button>
+      </div>
+      <p class="tip"><kbd>空格</kbd> 播放 / 暂停 <span>·</span> <kbd>N</kbd> 下一个</p>
+    </section>
+
+    <footer class="footer"><span>放轻松，随便看看</span><span>视频由第三方接口随机提供</span></footer>
+  </main>
+
+  <dialog id="aboutDialog" class="about-dialog">
+    <button class="dialog-close icon-button" id="closeAbout" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2>随便看看，<br>也许会喜欢。</h2>
+    <p>每次点击“下一个”，都会从第三方视频接口随机获取一段视频。开启连播后，当前视频结束会自动播放下一段。</p>
+    <p class="dialog-small">首次播放默认为静音，点击喇叭开启声音。视频版权归原作者所有，请勿用于商业用途。</p>
+    <button class="next-button" id="startWatching" type="button">开始观看</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
